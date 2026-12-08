@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "whatsapp": {
+      "command": "node",
+      "args": [
+        "C:\\Users\\Saurabh\\.gemini\\config\\plugins\\whatsapp\\mcp_server.mjs"
+      ]
+    }
+  }
+}

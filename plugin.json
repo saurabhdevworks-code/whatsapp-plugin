@@ -1,0 +1,15 @@
+{
+  "name": "whatsapp",
+  "displayName": "WhatsApp",
+  "description": "Connect to WhatsApp via QR code or phone-number pairing code, check connection status, manage chats, and sign out.",
+  "author": {
+    "name": "Saurabh Patel",
+    "email": "saurabh.devworks@gmail.com"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Connect my WhatsApp by generating a QR code",
+    "Check my WhatsApp connection status",
+    "Sign out of WhatsApp"
+  ]
+}

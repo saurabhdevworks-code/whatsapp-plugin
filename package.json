@@ -1,0 +1,12 @@
+{
+  "name": "whatsapp-antigravity-plugin",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "WhatsApp MCP plugin for Antigravity using Baileys (QR + Pairing Code)",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@whiskeysockets/baileys": "^6.7.16",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
+  }
+}
