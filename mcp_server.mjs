@@ -355,9 +355,21 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     if (connectionState !== "open" || !sock) {
       return { content: [{ type: "text", text: `Not connected (state: ${connectionState}).` }], isError: true };
     }
-    const jid = normalizeJid(args.to);
-    const res = await sock.sendMessage(jid, { text: String(args.message) });
-    return { content: [{ type: "text", text: JSON.stringify({ sent: true, id: res?.key?.id, to: jid }, null, 2) }] };
+    let jid = normalizeJid(args.to);
+    try {
+      if (jid.endsWith("@s.whatsapp.net")) {
+        const [check] = await sock.onWhatsApp(jid);
+        if (!check?.exists) {
+          return { content: [{ type: "text", text: `Number is not registered on WhatsApp: ${args.to}` }], isError: true };
+        }
+        jid = check.jid || jid;
+      }
+      const res = await sock.sendMessage(jid, { text: String(args.message) });
+      return { content: [{ type: "text", text: JSON.stringify({ sent: true, id: res?.key?.id, to: jid }, null, 2) }] };
+    } catch (err) {
+      const detail = err?.output?.payload?.message || err?.data?.message || err?.message || String(err);
+      return { content: [{ type: "text", text: `Failed to send message to ${jid}: ${detail}` }], isError: true };
+    }
   }
 
   if (name === "whatsapp_logout") {

@@ -1,0 +1,5 @@
+.baileys_auth/
+.wwebjs_auth/
+.wwebjs_cache/
+qr.png
+node_modules/
